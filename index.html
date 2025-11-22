@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química da Abelhinha - Parabéns Mestrinha!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bee-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #FFEB3B, #FFC107);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bee-decoration::before, .bee-decoration::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+        }
+
+        .bee-decoration::before {
+            width: 20px;
+            height: 10px;
+            top: 5px;
+            left: -8px;
+        }
+
+        .bee-decoration::after {
+            width: 20px;
+            height: 10px;
+            top: 5px;
+            right: -8px;
+        }
+
+        .bee-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .bee-2 {
+            top: 15%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .bee-3 {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .bee-4 {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .celebrate {
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 15px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .welcome-screen {
+            animation: fadeIn 1s;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .incorrect {
+            background: #f44336;
+            border-color: #f44336;
+        }
+
+        .btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #e91e63;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #ffeb3b;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .score {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .chemistry-elements {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .element {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .element:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .flask {
+            width: 80px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0 0 40px 40px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #4CAF50;
+            border-radius: 0 0 40px 40px;
+            transition: height 1s ease;
+        }
+
+        .honey-comb {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .comb-cell {
+            width: 60px;
+            height: 70px;
+            background: rgba(255, 193, 7, 0.7);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            margin: 0 -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5D4037;
+        }
+
+        .bee-fact {
+            background: rgba(255, 235, 59, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        /* Estilos do Personagem Nerd */
+        .nerd-character {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 180px;
+            background: rgba(33, 150, 243, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .nerd-character.show {
+            display: block;
+        }
+
+        .nerd-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .nerd-avatar {
+            width: 50px;
+            height: 50px;
+            background: #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+
+        .nerd-avatar::before {
+            content: "🤓";
+            font-size: 24px;
+        }
+
+        .nerd-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .nerd-message {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .nerd-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .nerd-character {
+                width: 90%;
+                right: 5%;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bee-decoration bee-1"></div>
+    <div class="bee-decoration bee-2"></div>
+    <div class="bee-decoration bee-3"></div>
+    <div class="bee-decoration bee-4"></div>
+
+    <!-- Personagem Nerd -->
+    <div id="nerd-character" class="nerd-character">
+        <button class="nerd-close" id="nerd-close">×</button>
+        <div class="nerd-header">
+            <div class="nerd-avatar"></div>
+            <div class="nerd-name">Prof. Nerdelson</div>
+        </div>
+        <div id="nerd-message" class="nerd-message"></div>
+    </div>
+
+    <div class="container">
+        <!-- Tela de Boas-Vindas -->
+        <div id="welcome-screen" class="screen active welcome-screen">
+            <h1>Parabéns, Abelhinha Química! 🐝🎓</h1>
+            <div class="celebrate">Espero que suas conquistas não encontrem fronteiras, amor!</div>
+            
+            <div class="flask">
+                <div class="liquid" style="height: 0%"></div>
+            </div>
+            
+            <p class="subtitle">Assim como as abelhas transformam néctar em mel, você transformou conhecimento e esforço em algo incrível!</p>
+            
+            <div class="honey-comb">
+                <div class="comb-cell">Eu</div>
+                <div class="comb-cell">Te</div>
+                <div class="comb-cell">Am</div>
+                <div class="comb-cell">O</div>
+            </div>
+            
+            <div class="bee-fact">
+                <strong>Sabia que</strong> assim como as reações químicas, as abelhas realizam transformações incríveis! 
+                Elas convertem néctar em mel através de processos enzimáticos hehe!.
+            </div>
+            
+            <p>Para celebrar sua conquista, preparei este quiz especial de química!</p>
+            
+            <div class="chemistry-elements">
+                <div class="element">H₂O</div>
+                <div class="element">CO₂</div>
+                <div class="element">C₆H₁₂O₆</div>
+                <div class="element">H₂O₂</div>
+            </div>
+            
+            <button id="start-btn" class="btn">Iniciar Quiz</button>
+        </div>
+
+        <!-- Tela do Quiz -->
+        <div id="quiz-screen" class="screen">
+            <h1>Quiz da Abelhinha Química</h1>
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div id="question" class="question"></div>
+            <div id="options" class="options"></div>
+            <button id="next-btn" class="btn" style="display: none;">Próxima Pergunta</button>
+        </div>
+
+        <!-- Tela de Resultados -->
+        <div id="results-screen" class="screen">
+            <h1>Resultado Final</h1>
+            <div id="score" class="score"></div>
+            <div id="result-message" class="result-message"></div>
+            
+            <div class="flask">
+                <div id="result-liquid" class="liquid"></div>
+            </div>
+            
+            <div class="honey-comb">
+                <div class="comb-cell">P</div>
+                <div class="comb-cell">A</div>
+                <div class="comb-cell">R</div>
+                <div class="comb-cell">A</div>
+                <div class="comb-cell">B</div>
+                <div class="comb-cell">É</div>
+                <div class="comb-cell">N</div>
+                <div class="comb-cell">S</div>
+            </div>
+            
+            <button id="restart-btn" class="btn">Jogar Novamente!</button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreElement = document.getElementById('score');
+        const resultMessage = document.getElementById('result-message');
+        const resultLiquid = document.getElementById('result-liquid');
+        const welcomeLiquid = document.querySelector('.welcome-screen .liquid');
+        const nerdCharacter = document.getElementById('nerd-character');
+        const nerdMessage = document.getElementById('nerd-message');
+        const nerdClose = document.getElementById('nerd-close');
+
+        // Animação do líquido na tela de boas-vindas
+        setTimeout(() => {
+            welcomeLiquid.style.height = '80%';
+        }, 500);
+
+        // Fechar personagem nerd
+        nerdClose.addEventListener('click', () => {
+            nerdCharacter.classList.remove('show');
+        });
+
+        // Explicações nerd para cada pergunta
+        const nerdExplanations = [
+            "Na verdade, a resposta correta é Frutose!  Isso porque o néctar contém principalmente sacarose, mas as abelhas produzem a enzima invertase que hidrolisa a sacarose em glicose e frutose. A frutose é cerca de 1,7 vezes mais doce que a sacarose, contribuindo para a doçura característica do mel!",
+            
+            "Na verdade, a resposta correta é Oxigênio!  O oxigênio molecular (O₂) é essencial para a respiração celular aeróbica, onde atua como aceptor final de elétrons na cadeia transportadora de elétrons, permitindo a produção máxima de ATP (38 moléculas por molécula de glicose)!",
+            
+            "Na verdade, a resposta correta é Fermentação!  A fermentação alcoólica realizada por leveduras converte glucose em etanol e CO₂ através da glicólise seguida pela descarboxilação do piruvato! A equação química é: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂!",
+            
+            "Na verdade, a resposta correta é Cera de abelha!  As abelhas operárias possuem glândulas cerígenas no abdômen que secretam escamas de cera compostas principalmente de ésteres de ácidos graxos e álcoois de cadeia longa! A fórmula geral é R-COO-R', onde R e R' são cadeias alquílicas longas!",
+            
+            "Na verdade, a resposta correta é 3.0-4.5!  O pH ácido do mel (3.0-4.5) deve-se principalmente aos ácidos glucônico e fórmico, criando um ambiente inóspito para microrganismos! Essa acidez, combinada com a baixa atividade de água, confere ao mel suas propriedades conservantes!",
+            
+            "Na verdade, a resposta correta é Inversão da sacarose!  A invertase (enzima das abelhas) hidrolisa a sacarose (C₁₂H₂₂O₁₁) em uma mistura equimolar de glicose (C₆H₁₂O₆) e frutose (C₆H₁₂O₆), processo conhecido como inversão! A reação é: C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆!",
+            
+            "Na verdade, a resposta correta é Carbono!  O carbono forma até quatro ligações covalentes e possui hibridização sp³, sp² ou sp, permitindo a formação de milhões de compostos orgânicos! Sua capacidade de formar cadeias (catenation) é única na tabela periódica!",
+            
+            "Na verdade, a resposta correta é Baixa atividade de água!  A atividade de água (a𝓌) do mel é tipicamente 0.6-0.7, muito abaixo do necessário para crescimento microbiano (a𝓌 > 0.9)! Isso ocorre devido à alta concentração de açúcares que sequestram moléculas de água!",
+            
+            "Na verdade, a resposta correta é Invertase!  A invertase (β-frutofuranosidase) é a enzima chave que as abelhas adicionam ao néctar! Ela catalisa a hidrólise da ligação glicosídica β(2→1) na sacarose, liberando frutose e glicose! A enzima funciona melhor em pH ácido!",
+            
+            "Na verdade, a resposta correta é Angular!  A molécula de água (H₂O) possui geometria angular com ângulo de ligação de aproximadamente 104.5° devido à repulsão dos pares eletrônicos não-ligantes do oxigênio (hibridização sp³)! Isso confere polaridade à molécula!"
+        ];
+
+        // Perguntas do quiz com temática de abelha/química
+        const questions = [
+            {
+                question: "Abelhinha, qual é o principal açúcar presente no mel?",
+                options: ["Sacarose", "Glicose", "Frutose", "Lactose"],
+                correct: 2
+            },
+            {
+                question: "Qual elemento químico é essencial para a produção de energia nas células, processo similar ao que acontece no voo das abelhas?",
+                options: ["Cálcio", "Ferro", "Oxigênio", "Sódio"],
+                correct: 2
+            },
+            {
+                question: "Assim como as abelhas produzem mel, qual processo químico os seres humanos usam para produzir etanol?",
+                options: ["Fotossíntese", "Fermentação", "Eletrólise", "Saponificação"],
+                correct: 1
+            },
+            {
+                question: "Qual composto químico as abelhas produzem para construir seus favos de mel?",
+                options: ["Quitina", "Cera de abelha", "Celulose", "Resina"],
+                correct: 1
+            },
+            {
+                question: "Abelhinha, qual é o pH aproximado do mel, que contribui para sua preservação?",
+                options: ["3.0-4.5", "7.0-7.5", "8.0-9.0", "1.0-2.0"],
+                correct: 0
+            },
+            {
+                question: "Qual processo químico as abelhas realizam ao transformar néctar em mel?",
+                options: ["Hidrólise", "Inversão da sacarose", "Oxidação", "Redução"],
+                correct: 1
+            },
+            {
+                question: "Assim como cada abelha tem uma função na colmeia, qual elemento é conhecido como 'o elemento da vida' por estar presente em todas as moléculas orgânicas?",
+                options: ["Oxigênio", "Hidrogênio", "Carbono", "Nitrogênio"],
+                correct: 2
+            },
+            {
+                question: "Qual propriedade química do mel ajuda a prevenir o crescimento de microorganismos?",
+                options: ["Alta pressão de vapor", "Baixa atividade de água", "Alta condutividade", "Baixa densidade"],
+                correct: 1
+            },
+            {
+                question: "Abelhinha, qual enzima as abelhas adicionam ao néctar para iniciar a transformação em mel?",
+                options: ["Amilase", "Invertase", "Pepsina", "Catalase"],
+                correct: 1
+            },
+            {
+                question: "Assim como a colmeia é uma estrutura organizada, qual é a estrutura molecular da água?",
+                options: ["Linear", "Trigonal plana", "Angular", "Tetraédrica"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        // Iniciar o quiz
+        startBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            welcomeScreen.classList.remove('active');
+            quizScreen.classList.add('active');
+            showQuestion();
+        }
+
+        // Mostrar pergunta atual
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            questionElement.textContent = question.question;
+            
+            // Atualizar barra de progresso
+            progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            
+            // Limpar opções anteriores
+            optionsElement.innerHTML = '';
+            
+            // Adicionar novas opções
+            question.options.forEach((option, index) => {
+                const button = document.createElement('div');
+                button.classList.add('option');
+                button.textContent = option;
+                button.addEventListener('click', () => selectOption(index));
+                optionsElement.appendChild(button);
+            });
+            
+            nextBtn.style.display = 'none';
+            // Esconder personagem nerd ao mudar de pergunta
+            nerdCharacter.classList.remove('show');
+        }
+
+        // Selecionar uma opção
+        function selectOption(selectedIndex) {
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            // Desabilitar todas as opções
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Verificar resposta
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                score++;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                
+                // Mostrar personagem nerd com explicação
+                nerdMessage.textContent = nerdExplanations[currentQuestion];
+                nerdCharacter.classList.add('show');
+            }
+            
+            nextBtn.style.display = 'block';
+        }
+
+        // Próxima pergunta
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Mostrar resultados
+        function showResults() {
+            quizScreen.classList.remove('active');
+            resultsScreen.classList.add('active');
+            
+            const percentage = (score / questions.length) * 100;
+            scoreElement.textContent = `Abelhinha, você acertou ${score} de ${questions.length} questões!`;
+            
+            // Definir altura do líquido no frasco baseado na pontuação
+            resultLiquid.style.height = `${percentage}%`;
+            
+            // Mensagem personalizada baseada na pontuação
+            if (percentage >= 90) {
+                resultMessage.textContent = "Incrível, Amor! Você é uma verdadeira mestra em Química!";
+                resultLiquid.style.background = "#4CAF50";
+            } else if (percentage >= 70) {
+                resultMessage.textContent = "Muito bem, Abelhinha! Seu conhecimento em Química é impressionante. Parabéns pelo mestrado!";
+                resultLiquid.style.background = "#8BC34A";
+            } else if (percentage >= 50) {
+                resultMessage.textContent = "Bom resultado!";
+                resultLiquid.style.background = "#FFC107";
+            } else {
+                resultMessage.textContent = "eita kkkk";
+                resultLiquid.style.background = "#FF9800";
+            }
+        }
+
+        // Reiniciar o quiz
+        restartBtn.addEventListener('click', () => {
+            resultsScreen.classList.remove('active');
+            welcomeScreen.classList.add('active');
+            currentQuestion = 0;
+            score = 0;
+            
+            // Resetar animação do líquido
+            welcomeLiquid.style.height = '0%';
+            setTimeout(() => {
+                welcomeLiquid.style.height = '80%';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
